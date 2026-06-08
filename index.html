@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Actividad: Descubriendo la base de datos de Instagram</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 40px;
+      background: #f4f4f4;
+      color: #222;
+    }
+    header, section {
+      background: white;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    h1, h2, h3 {
+      color: #3b3b3b;
+    }
+    .objetivo {
+      background: #eef6ff;
+      border-left: 6px solid #2c7be5;
+    }
+    .aviso {
+      background: #fff3cd;
+      border-left: 6px solid #f0ad4e;
+    }
+    .modelo {
+      background: #f0fff4;
+      border-left: 6px solid #28a745;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #bbb;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e9ecef;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+    textarea {
+      height: 80px;
+    }
+    .pregunta {
+      margin-bottom: 18px;
+      padding: 12px;
+      background: #fafafa;
+      border-left: 4px solid #666;
+    }
+    .diagrama {
+      font-family: Consolas, monospace;
+      background: #272822;
+      color: #f8f8f2;
+      padding: 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    button {
+      padding: 12px 18px;
+      background: #2c7be5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1a5fb4;
+    }
+    .small {
+      font-size: 0.9em;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Actividad: Descubriendo la base de datos de Instagram</h1>
+  <p><strong>Materia:</strong> Informática / Bases de datos</p>
+  <p><strong>Nivel:</strong> Bachillerato</p>
+  <p><strong>Duración aproximada:</strong> 3 horas</p>
+</header>
+
+<section class="objetivo">
+  <h2>1. Objetivo de la actividad</h2>
+  <p>
+    En esta actividad vas a actuar como analista de bases de datos. Tu tarea será observar Instagram
+    y deducir qué información tendría que guardar internamente una aplicación de este tipo.
+  </p>
+  <p>
+    Al finalizar, deberás haber identificado:
+  </p>
+  <ul>
+    <li>Las entidades principales.</li>
+    <li>Los campos mínimos de cada entidad.</li>
+    <li>Las relaciones entre entidades.</li>
+    <li>Las cardinalidades más importantes.</li>
+  </ul>
+</section>
+
+<section class="aviso">
+  <h2>2. Normas de trabajo</h2>
+  <ul>
+    <li>No se trata de investigar cómo está hecha realmente la base de datos de Instagram.</li>
+    <li>El objetivo es deducir un modelo lógico sencillo a partir de lo que se observa en la aplicación.</li>
+    <li>No debes introducir datos personales reales en las respuestas.</li>
+    <li>Puedes trabajar con una cuenta propia, una cuenta pública o una captura mostrada por el profesor.</li>
+  </ul>
+</section>
+
+<section class="modelo">
+  <h2>3. Primer modelo de referencia</h2>
+  <p>
+    Antes de empezar, observa este modelo básico. No es completo, pero te sirve como punto de partida.
+  </p>
+
+  <div class="diagrama">
+USUARIO (id_usuario, nombre_usuario, correo, fecha_alta)
+  Un usuario publica 1 ──────────────── N
+              
+PUBLICACION (id_publicacion, texto, fecha_publicacion, imagen, id_usuario)
+
+  Una publicación recibe 1 ──────────────── N
+             
+COMENTARIO (id_comentario, texto, fecha_comentario, id_usuario, id_publicacion)
+
+Un usuario puede dar    1 ──────────────── M    da_like PUBLICACION
+
+USUARIO
+   Un usuario 1 ──────────────── M  sigue USUARIO
+  </div>
+
+  <h3>Explicación del modelo inicial</h3>
+  <ul>
+    <li>Un usuario puede crear muchas publicaciones.</li>
+    <li>Una publicación pertenece a un único usuario.</li>
+    <li>Una publicación puede recibir muchos comentarios.</li>
+    <li>Un comentario lo escribe un usuario.</li>
+    <li>Un usuario puede dar like a muchas publicaciones.</li>
+    <li>Una publicación puede recibir likes de muchos usuarios.</li>
+    <li>Un usuario puede seguir a muchos usuarios y también puede ser seguido por muchos usuarios.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. Observación inicial de Instagram</h2>
+
+  <div class="pregunta">
+    <label>1. Entra en Instagram y observa una publicación. ¿Qué información aparece en pantalla?</label>
+    <textarea id="p1"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>2. Observa un perfil de usuario. ¿Qué datos parecen estar asociados a un usuario?</label>
+    <textarea id="p2"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>3. Observa los comentarios de una publicación. ¿Qué datos habría que guardar de cada comentario?</label>
+    <textarea id="p3"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>4. Observa el botón de “me gusta”. ¿Qué información crees que se guarda cuando un usuario da like?</label>
+    <textarea id="p4"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>5. Observa la opción de seguir a otro usuario. ¿Qué relación aparece entre usuarios?</label>
+    <textarea id="p5"></textarea>
+  </div>
+</section>
+
+<section>
+  <h2>5. Identificación de entidades</h2>
+  <p>
+    Una entidad es algo importante sobre lo que queremos guardar información. Por ejemplo:
+    usuario, publicación o comentario.
+  </p>
+
+  <table>
+    <tr>
+      <th>Elemento observado</th>
+      <th>¿Es entidad? Sí/No</th>
+      <th>Justificación</th>
+    </tr>
+    <tr>
+      <td>Usuario</td>
+      <td><input id="e1"></td>
+      <td><input id="j1"></td>
+    </tr>
+    <tr>
+      <td>Publicación</td>
+      <td><input id="e2"></td>
+      <td><input id="j2"></td>
+    </tr>
+    <tr>
+      <td>Comentario</td>
+      <td><input id="e3"></td>
+      <td><input id="j3"></td>
+    </tr>
+    <tr>
+      <td>Like</td>
+      <td><input id="e4"></td>
+      <td><input id="j4"></td>
+    </tr>
+    <tr>
+      <td>Seguidor</td>
+      <td><input id="e5"></td>
+      <td><input id="j5"></td>
+    </tr>
+    <tr>
+      <td>Imagen o vídeo</td>
+      <td><input id="e6"></td>
+      <td><input id="j6"></td>
+    </tr>
+    <tr>
+      <td>Mensaje privado</td>
+      <td><input id="e7"></td>
+      <td><input id="j7"></td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>6. Campos mínimos de cada tabla</h2>
+  <p>
+    Completa los campos mínimos que debería tener cada tabla. Recuerda incluir una clave primaria.
+  </p>
+
+  <table>
+    <tr>
+      <th>Tabla</th>
+      <th>Campos mínimos</th>
+    </tr>
+    <tr>
+      <td>USUARIO</td>
+      <td><textarea id="t1">id_usuario, nombre_usuario, correo, fecha_alta</textarea></td>
+    </tr>
+    <tr>
+      <td>PUBLICACION</td>
+      <td><textarea id="t2">id_publicacion, texto, fecha_publicacion, imagen, id_usuario</textarea></td>
+    </tr>
+    <tr>
+      <td>COMENTARIO</td>
+      <td><textarea id="t3">id_comentario, texto, fecha_comentario, id_usuario, id_publicacion</textarea></td>
+    </tr>
+    <tr>
+      <td>LIKE_PUBLICACION</td>
+      <td><textarea id="t4">id_usuario, id_publicacion, fecha_like</textarea></td>
+    </tr>
+    <tr>
+      <td>SEGUIR_USUARIO</td>
+      <td><textarea id="t5">id_usuario_seguidor, id_usuario_seguido, fecha_inicio</textarea></td>
+    </tr>
+    <tr>
+      <td>MENSAJE</td>
+      <td><textarea id="t6">id_mensaje, texto, fecha_envio, id_usuario_emisor, id_usuario_receptor</textarea></td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>7. Relaciones y cardinalidades</h2>
+  <p>
+    Completa las relaciones indicando si son 1:1, 1:N o N:M.
+  </p>
+
+  <table>
+    <tr>
+      <th>Relación</th>
+      <th>Cardinalidad</th>
+      <th>Explicación</th>
+    </tr>
+    <tr>
+      <td>Usuario publica Publicación</td>
+      <td><input id="r1"></td>
+      <td><input id="re1"></td>
+    </tr>
+    <tr>
+      <td>Usuario escribe Comentario</td>
+      <td><input id="r2"></td>
+      <td><input id="re2"></td>
+    </tr>
+    <tr>
+      <td>Publicación recibe Comentario</td>
+      <td><input id="r3"></td>
+      <td><input id="re3"></td>
+    </tr>
+    <tr>
+      <td>Usuario da like a Publicación</td>
+      <td><input id="r4"></td>
+      <td><input id="re4"></td>
+    </tr>
+    <tr>
+      <td>Usuario sigue a Usuario</td>
+      <td><input id="r5"></td>
+      <td><input id="re5"></td>
+    </tr>
+    <tr>
+      <td>Usuario envía Mensaje a Usuario</td>
+      <td><input id="r6"></td>
+      <td><input id="re6"></td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>8. Preguntas de razonamiento</h2>
+
+  <div class="pregunta">
+    <label>1. ¿Por qué “seguidores” no debería guardarse como una lista dentro de la tabla USUARIO?</label>
+    <textarea id="q1"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>2. ¿Por qué la relación “dar like” necesita una tabla intermedia?</label>
+    <textarea id="q2"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>3. Si un usuario borra una publicación, ¿qué debería ocurrir con sus comentarios?</label>
+    <textarea id="q3"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>4. ¿Puede existir un comentario sin publicación? Justifica tu respuesta.</label>
+    <textarea id="q4"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>5. ¿Puede una publicación tener varios archivos multimedia? Si la respuesta es sí, ¿crearías otra tabla?</label>
+    <textarea id="q5"></textarea>
+  </div>
+</section>
+
+<section>
+  <h2>9. Ampliación: mejora el modelo</h2>
+  <p>
+    Añade al menos dos tablas nuevas que podrían existir en una red social.
+  </p>
+
+  <p>Ejemplos: HISTORIA, HASHTAG, NOTIFICACION, GRUPO, DIRECTO, ARCHIVO_MULTIMEDIA, UBICACION.</p>
+
+  <div class="pregunta">
+    <label>Tabla nueva 1: nombre, campos y relaciones</label>
+    <textarea id="a1"></textarea>
+  </div>
+
+  <div class="pregunta">
+    <label>Tabla nueva 2: nombre, campos y relaciones</label>
+    <textarea id="a2"></textarea>
+  </div>
+</section>
+
+<section>
+  <h2>10. Dibujo final del diagrama E/R</h2>
+  <p>
+    Dibuja tu diagrama E/R final en papel, en diagrams.net o en otra herramienta. Debe incluir:
+  </p>
+  <ul>
+    <li>Entidades.</li>
+    <li>Atributos principales.</li>
+    <li>Claves primarias.</li>
+    <li>Relaciones.</li>
+    <li>Cardinalidades.</li>
+  </ul>
+
+  <div class="pregunta">
+    <label>Describe aquí tu diagrama final:</label>
+    <textarea id="final"></textarea>
+  </div>
+</section>
+
+<section>
+  <h2>11. Descargar respuestas</h2>
+  <p>
+    Cuando termines, pulsa el botón para descargar tus respuestas en un archivo de texto.
+  </p>
+  <button onclick="descargarRespuestas()">Descargar respuestas</button>
+</section>
+
+<script>
+function descargarRespuestas() {
+  const ids = [
+    "p1","p2","p3","p4","p5",
+    "e1","j1","e2","j2","e3","j3","e4","j4","e5","j5","e6","j6","e7","j7",
+    "t1","t2","t3","t4","t5","t6",
+    "r1","re1","r2","re2","r3","re3","r4","re4","r5","re5","r6","re6",
+    "q1","q2","q3","q4","q5",
+    "a1","a2","final"
+  ];
+
+  let contenido = "Actividad: Descubriendo la base de datos de Instagram\n";
+  contenido += "====================================================\n\n";
+
+  ids.forEach(id => {
+    const elemento = document.getElementById(id);
+    if (elemento) {
+      contenido += id.toUpperCase() + ":\n";
+      contenido += elemento.value + "\n\n";
+    }
+  });
+
+  const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+  const enlace = document.createElement("a");
+  enlace.href = URL.createObjectURL(blob);
+  enlace.download = "respuestas_base_datos_instagram.txt";
+  enlace.click();
+}
+</script>
+
+</body>
+</html>
